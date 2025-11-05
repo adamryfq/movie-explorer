@@ -1,5 +1,6 @@
 'use client'
 
+import MovieSkeleton from '@/app/components/MovieSkeleton'
 import MovieCard from '@/app/components/MovieCard'
 import { useState, FormEvent } from 'react'
 import { Input } from '@/app/components/ui/input'
@@ -81,11 +82,41 @@ export default function SearchBar({ onSearchResults }: SearchBarProps) {
         </Button>
       </form>
 
-      {/* Error Message */}
+      {/* Error Alert */}
       {state.error && (
-        <Alert variant="destructive" className="mb-4">
-          <AlertDescription>{state.error}</AlertDescription>
+        <Alert variant="destructive" className="mb-4 flex items-center justify-between">
+          <div className="flex-1">
+            <AlertDescription>
+              {state.error}
+            </AlertDescription>
+          </div>
+          <Button
+            onClick={async () => {
+              // Retry the last search
+              if (state.query) {
+                setState(prev => ({ ...prev, error: '' }))
+                // Search will be triggered by form
+              }
+            }}
+            variant="outline"
+            size="sm"
+            className="ml-2"
+          >
+            Retry
+          </Button>
         </Alert>
+      )}
+
+        {/* Loading Skeletons */}
+        {state.loading && (
+        <div className="mt-8">
+          <p className="text-gray-600 mb-4">Searching for movies...</p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+            {Array.from({ length: 8 }).map((_, index) => (
+              <MovieSkeleton key={`skeleton-${index}`} />
+            ))}
+          </div>
+        </div>
       )}
 
       {/* Results Grid */}

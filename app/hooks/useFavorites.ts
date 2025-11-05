@@ -49,17 +49,52 @@ export function useFavorites(): UseFavoritesReturn {
   }, [favorites, isLoading])
 
   const addFavorite = (movie: Movie): void => {
-    // Prevent duplicates by checking if movie already exists
-    if (!favorites.some((fav) => fav.id === movie.id)) {
-      setFavorites([...favorites, movie])
+    // Read latest from localStorage to avoid stale state
+    if (typeof window !== 'undefined') {
+      try {
+        const stored = localStorage.getItem(STORAGE_KEY)
+        const currentFavorites = stored ? (JSON.parse(stored) as Movie[]) : []
+        
+        // Prevent duplicates by checking if movie already exists
+        if (!currentFavorites.some((fav) => fav.id === movie.id)) {
+          const updatedFavorites = [...currentFavorites, movie]
+          setFavorites(updatedFavorites)
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedFavorites))
+        }
+      } catch (error) {
+        console.error('Failed to add favorite:', error)
+      }
     }
   }
 
   const removeFavorite = (movieId: number): void => {
-    setFavorites(favorites.filter((fav) => fav.id !== movieId))
+    // Read latest from localStorage to avoid stale state
+    if (typeof window !== 'undefined') {
+      try {
+        const stored = localStorage.getItem(STORAGE_KEY)
+        const currentFavorites = stored ? (JSON.parse(stored) as Movie[]) : []
+        const updatedFavorites = currentFavorites.filter((fav) => fav.id !== movieId)
+        setFavorites(updatedFavorites)
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedFavorites))
+      } catch (error) {
+        console.error('Failed to remove favorite:', error)
+      }
+    }
   }
 
   const isFavorite = (movieId: number): boolean => {
+    // Read from localStorage for real-time accuracy across all components
+    if (typeof window !== 'undefined') {
+      try {
+        const stored = localStorage.getItem(STORAGE_KEY)
+        if (stored) {
+          const currentFavorites = JSON.parse(stored) as Movie[]
+          return currentFavorites.some((fav) => fav.id === movieId)
+        }
+      } catch (error) {
+        console.error('Failed to check favorite:', error)
+      }
+    }
     return favorites.some((fav) => fav.id === movieId)
   }
 
