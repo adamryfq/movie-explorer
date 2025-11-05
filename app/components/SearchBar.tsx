@@ -1,5 +1,6 @@
 'use client'
 
+import MovieCard from '@/app/components/MovieCard'
 import { useState, FormEvent } from 'react'
 import { Input } from '@/app/components/ui/input'
 import { Button } from '@/app/components/ui/button'
@@ -87,17 +88,28 @@ export default function SearchBar({ onSearchResults }: SearchBarProps) {
         </Alert>
       )}
 
-      {/* Results Count */}
+      {/* Results Grid */}
       {state.results.length > 0 && (
-        <p className="text-sm text-gray-600 mb-4">
-          Found {state.results.length} movies
-        </p>
+        <div className="mt-8">
+          <h2 className="text-2xl font-bold mb-4">
+            Found {state.results.length} movies
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+            {state.results.map((movie) => (
+              <MovieCard
+                key={movie.id}
+                movie={movie}
+              />
+            ))}
+          </div>
+        </div>
       )}
 
-      {/* Results - For now, just show count */}
-      {state.results.length > 0 && (
-        <div className="text-gray-600">
-          <p>Movies found! (Display coming Day 2)</p>
+      {/* No Results Message */}
+      {!state.loading && state.query && state.results.length === 0 && !state.error && (
+        <div className="text-center py-12 mt-8">
+          <p className="text-lg font-medium">No movies found for "{state.query}"</p>
+          <p className="text-gray-500 mt-2">Try searching for something else</p>
         </div>
       )}
     </section>
