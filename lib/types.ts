@@ -1,3 +1,5 @@
+// lib/types.ts
+
 export interface Movie {
   id: number
   title: string
@@ -5,6 +7,12 @@ export interface Movie {
   vote_average: number
   release_date: string
   overview: string
+}
+
+export interface SearchResponse {
+  results: Movie[]
+  total_results: number
+  total_pages: number
 }
 
 export interface SearchState {
