@@ -1,0 +1,12 @@
+{
+  "style": "default",
+  "rsc": true,
+  "tsx": true,
+  "aliasPrefix": "@",
+  "components": {
+    "path": "app/components/ui"
+  },
+  "utils": {
+    "path": "lib/utils"
+  }
+}
