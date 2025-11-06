@@ -72,6 +72,7 @@ export default function MovieCard({ movie }: MovieCardProps) {
           onClick={handleToggleFavorite}
           variant={isLiked ? 'destructive' : 'default'}
           className="w-full"
+          aria-label={isLiked ? `Remove ${movie.title} from favorites` : `Add ${movie.title} to favorites`}
         >
           {isLiked ? '❤️ Remove from Favorites' : '🤍 Add to Favorites'}
         </Button>

@@ -57,7 +57,7 @@ export default function SearchBar({ onSearchResults }: SearchBarProps) {
       }))
 
       onSearchResults?.(data.results || [])
-    } catch (error) {
+    } catch {
       setState(prev => ({
         ...prev,
         error: 'Failed to fetch movies. Try again.',
@@ -76,8 +76,9 @@ export default function SearchBar({ onSearchResults }: SearchBarProps) {
           onChange={(e) => setState(prev => ({ ...prev, query: e.target.value }))}
           placeholder="Search for a movie..."
           className="flex-1"
+          aria-label="Search movies by title"
         />
-        <Button type="submit" disabled={state.loading}>
+        <Button type="submit" disabled={state.loading} aria-busy={state.loading}>
           {state.loading ? 'Searching...' : 'Search'}
         </Button>
       </form>
@@ -139,7 +140,7 @@ export default function SearchBar({ onSearchResults }: SearchBarProps) {
       {/* No Results Message */}
       {!state.loading && state.query && state.results.length === 0 && !state.error && (
         <div className="text-center py-12 mt-8">
-          <p className="text-lg font-medium">No movies found for "{state.query}"</p>
+          <p className="text-lg font-medium">No movies found for &quot;{state.query}&quot;</p>
           <p className="text-gray-500 mt-2">Try searching for something else</p>
         </div>
       )}
